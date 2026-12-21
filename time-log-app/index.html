@@ -4,11 +4,217 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
     <title>Time Log App</title>
-    <script type="module" crossorigin src="/time-log-app/assets/index-Dva9cslq.js"></script>
-    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-BC1HK6QU.css">
+    <script type="module" crossorigin src="/time-log-app/assets/index-Cmwy_FxR.js"></script>
+    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-BDPOrLRY.css">
   </head>
   <body>
-    <main id="app"></main>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <h1>Time Log App</h1>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <nav class="tabs" aria-label="View">
+          <a href="#day" id="tab-day">Day</a>
+          <a href="#week" id="tab-week">Week</a>
+        </nav>
+        <div class="nav">
+          <button type="button" id="prev" aria-label="Previous day">‹</button>
+          <input type="date" id="date" aria-label="Date" />
+          <button type="button" id="next" aria-label="Next day">›</button>
+          <button type="button" id="today">Today</button>
+        </div>
+      </header>
+
+      <div id="alert" class="alert" role="alert" hidden>
+        <span id="alert-text"></span>
+        <button type="button" class="small" id="alert-close" aria-label="Dismiss message">×</button>
+      </div>
+      <p id="warning" class="alert warn" hidden></p>
+
+      <main id="day-view">
+        <div class="grid">
+          <div class="stack">
+            <section class="card" aria-labelledby="day-title">
+              <h2 id="day-title"></h2>
+              <div class="form" id="entry-form">
+                <label
+                  >Start / Duration
+                  <input
+                    id="start"
+                    class="field mono"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    aria-describedby="form-help"
+                /></label>
+                <label
+                  >End
+                  <input
+                    id="end"
+                    class="field mono"
+                    inputmode="decimal"
+                    placeholder="hh:mm"
+                    autocomplete="off"
+                /></label>
+                <label
+                  >Category
+                  <select id="category" class="field"></select
+                ></label>
+                <div class="label">
+                  <label for="task" id="task-label">Task</label>
+                  <select id="task" class="field"></select>
+                  <span id="task-new" class="task-new" hidden>
+                    <input
+                      id="task-text"
+                      class="field"
+                      placeholder="New task"
+                      autocomplete="off"
+                      aria-labelledby="task-label"
+                    />
+                    <button
+                      type="button"
+                      id="task-back"
+                      aria-label="Back to recent tasks"
+                      title="Back to recent tasks"
+                    >
+                      ↩
+                    </button>
+                  </span>
+                </div>
+                <label class="wide"
+                  >Description <input id="description" class="field" autocomplete="off"
+                /></label>
+              </div>
+              <p id="form-help" class="hint">
+                Fill Start and End for a time range, or only Start for a duration (1.25 or 1:15).
+                New task: type 3884 or a word, or paste a card link. A recent task keeps the link it
+                had. Links work the same way in Description. Return adds.
+              </p>
+              <div class="row">
+                <button type="button" class="primary" id="add">Add</button>
+                <button type="button" id="cancel" hidden>Cancel edit</button>
+                <button
+                  type="button"
+                  class="small"
+                  id="last-end"
+                  title="Start where the last entry ended, end now"
+                >
+                  Last end → now
+                </button>
+                <button
+                  type="button"
+                  class="small"
+                  id="now"
+                  title="Put the current time in End, or in Start if it is empty"
+                >
+                  Now
+                </button>
+                <button type="button" class="small" id="clear">Clear</button>
+              </div>
+              <div id="preview" class="preview"></div>
+
+              <details id="import">
+                <summary>Import lines from the Weekly Plan</summary>
+                <label class="hint" for="import-text"
+                  >Paste a day or week from the Plan's Time Log, date lines included.</label
+                >
+                <textarea id="import-text" class="field" rows="4"></textarea>
+                <button type="button" class="small" id="import-read">Read lines</button>
+                <div id="import-box" class="box" hidden></div>
+              </details>
+
+              <div id="timeline" class="timeline" aria-hidden="true"></div>
+              <div id="ticks" class="ticks" aria-hidden="true"></div>
+              <ul id="entries" class="entries" aria-label="Entries"></ul>
+              <p id="empty" class="hint" hidden>Nothing logged on this day yet.</p>
+            </section>
+
+            <section class="card" aria-labelledby="rows-title">
+              <div class="row spread">
+                <h2 id="rows-title">Spreadsheet rows</h2>
+                <div class="row">
+                  <button type="button" class="small" id="copy-rows">Copy rows</button>
+                  <button type="button" class="small primary" id="send-day" hidden>
+                    Send waiting entries
+                  </button>
+                </div>
+              </div>
+              <p id="rows-note" class="hint"></p>
+              <div class="scroll"><table id="rows"></table></div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="day-total-title">
+              <h2 id="day-total-title">Day total</h2>
+              <div id="day-totals"></div>
+            </section>
+            <section class="card" aria-labelledby="week-total-title">
+              <h2 id="week-total-title">This week</h2>
+              <div id="week-totals"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <main id="week-view" hidden>
+        <div id="week-days" class="week-days"></div>
+        <div class="row spread">
+          <label class="check"><input type="checkbox" id="show-totals" /> Show day totals</label>
+          <div class="row">
+            <button type="button" class="small" id="copy-week">Copy for the Weekly Plan</button>
+            <button type="button" class="small primary" id="send-week" hidden>
+              Send waiting entries
+            </button>
+          </div>
+        </div>
+        <article id="week-doc" class="paper" aria-label="Week, as in the Weekly Plan"></article>
+      </main>
+
+      <details id="settings" class="card settings">
+        <summary>Settings</summary>
+        <p id="conn-state" class="hint"></p>
+        <div class="settings-form">
+          <label
+            >Sheet script address
+            <input
+              id="script-url"
+              class="field"
+              placeholder="https://script.google.com/macros/s/…/exec"
+              autocomplete="off"
+              spellcheck="false"
+          /></label>
+          <label
+            >Key for this app
+            <input
+              id="script-key"
+              class="field"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+          /></label>
+        </div>
+        <div class="row">
+          <button type="button" class="small primary" id="connect">Save and check</button>
+          <span id="connect-result" class="hint" role="status"></span>
+        </div>
+        <p class="hint">
+          Both come from the Sheet script's setup (apps-script/README.md in the repository). They
+          are kept in this browser only.
+        </p>
+        <fieldset class="themes">
+          <legend>Theme</legend>
+          <div id="themes" class="row"></div>
+        </fieldset>
+        <p class="hint" id="build"></p>
+      </details>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toast-text"></span>
+      <button type="button" class="small" id="toast-undo" hidden>Undo</button>
+    </div>
   </body>
 </html>
