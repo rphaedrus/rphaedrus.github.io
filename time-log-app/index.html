@@ -6,29 +6,34 @@
     <meta name="robots" content="noindex" />
     <meta name="referrer" content="no-referrer" />
     <title>Time Log App</title>
-    <script type="module" crossorigin src="/time-log-app/assets/index-B3_VB9j8.js"></script>
-    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-DdjkqyBr.css">
+    <script type="module" crossorigin src="/time-log-app/assets/index-CgjDgNm_.js"></script>
+    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-BikPU9dW.css">
   </head>
   <body>
     <div class="wrap">
       <header class="top">
-        <div>
-          <h1>Time Log App</h1>
-          <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="bar">
+          <div class="app">
+            <span class="name">Time Log App</span>
+            <span id="status" class="status" role="status" aria-live="polite"></span>
+          </div>
+          <nav class="tabs" aria-label="View">
+            <a href="#day" id="tab-day">Day</a>
+            <a href="#week" id="tab-week">Week</a>
+          </nav>
         </div>
-        <nav class="tabs" aria-label="View">
-          <a href="#day" id="tab-day">Day</a>
-          <a href="#week" id="tab-week">Week</a>
-        </nav>
-        <div class="steps" role="group" aria-label="Undo and Redo">
-          <button type="button" class="small" id="undo">Undo</button>
-          <button type="button" class="small" id="redo">Redo</button>
-        </div>
-        <div class="nav">
-          <button type="button" id="prev" aria-label="Previous day">‹</button>
-          <input type="date" id="date" aria-label="Date" />
-          <button type="button" id="next" aria-label="Next day">›</button>
-          <button type="button" id="today">Today</button>
+        <div class="bar">
+          <h1 id="page-title"><span id="title-date"></span><span id="title-week"></span></h1>
+          <div class="row">
+            <div class="dates">
+              <button type="button" id="prev" aria-label="Previous day">‹</button>
+              <input type="date" id="date" class="field" aria-label="Date" />
+              <button type="button" id="next" aria-label="Next day">›</button>
+              <button type="button" id="today">Today</button>
+            </div>
+            <!-- Undo and Redo are here in the Week view, and next to the form in the Day view. -->
+            <div id="steps-week" class="short"></div>
+          </div>
         </div>
       </header>
 
@@ -37,187 +42,226 @@
         <button type="button" class="small" id="alert-close" aria-label="Dismiss message">×</button>
       </div>
       <p id="warning" class="alert warn" hidden></p>
-      <p id="first-run" class="card" hidden></p>
+      <p id="first-run" class="box" hidden></p>
 
-      <main id="day-view">
-        <div class="grid">
-          <div class="stack">
-            <section class="card" aria-labelledby="day-title">
-              <h2 id="day-title"></h2>
-              <p id="draft-note" class="msg note" role="status" hidden></p>
-              <div class="form" id="entry-form">
-                <label
-                  >Start / Duration
-                  <input
-                    id="start"
-                    class="field mono"
-                    inputmode="decimal"
-                    autocomplete="off"
-                    aria-describedby="form-help"
-                /></label>
-                <label
-                  >End
-                  <input
-                    id="end"
-                    class="field mono"
-                    inputmode="decimal"
-                    placeholder="hh:mm"
-                    autocomplete="off"
-                /></label>
-                <label
-                  >Category
-                  <select id="category" class="field" aria-describedby="usual-note"></select
-                ></label>
-                <div class="label">
-                  <label for="task" id="task-label">Task</label>
-                  <select id="task" class="field" aria-describedby="usual-note"></select>
-                  <span id="task-new" class="task-new" hidden>
-                    <input
-                      id="task-text"
-                      class="field"
-                      placeholder="New task"
-                      autocomplete="off"
-                      aria-labelledby="task-label"
-                    />
-                    <button
-                      type="button"
-                      id="task-back"
-                      aria-label="Back to recent tasks"
-                      title="Back to recent tasks"
-                    >
-                      ↩
-                    </button>
-                  </span>
-                </div>
-                <label class="wide"
-                  >Description <input id="description" class="field" autocomplete="off"
-                /></label>
-              </div>
-              <p id="usual-note" class="msg note" hidden></p>
-              <p id="form-help" class="hint">
-                Fill Start and End for a time range, or only Start for a duration (1.25 or 1:15).
-                New task: type 7001 or a word, or paste a card link. A recent task keeps the link it
-                had. Links work the same way in Description. Return adds.
-              </p>
-              <div class="row">
-                <button type="button" class="primary" id="add">Add</button>
-                <button type="button" id="cancel" hidden>Cancel edit</button>
-                <button
-                  type="button"
-                  class="small"
-                  id="last-end"
-                  title="Start where the last entry ended, end now"
-                >
-                  Last end → now
-                </button>
-                <button
-                  type="button"
-                  class="small"
-                  id="now"
-                  title="Put the current time in the time field you were last in"
-                >
-                  Now
-                </button>
-                <button type="button" class="small" id="clear">Clear</button>
-              </div>
-              <div id="preview" class="preview"></div>
-              <div id="other-half" class="box" role="status" hidden></div>
-
-              <details id="import">
-                <summary>Import lines from the Weekly Plan</summary>
-                <label class="hint" for="import-text"
-                  >Paste a day or week from the Plan's Time Log, date lines included.</label
-                >
-                <textarea id="import-text" class="field" rows="4"></textarea>
-                <button type="button" class="small" id="import-read">Read lines</button>
-                <div id="import-box" class="box" hidden></div>
-              </details>
-
-              <div id="timeline" class="timeline" aria-hidden="true"></div>
-              <div id="ticks" class="ticks" aria-hidden="true"></div>
-              <ul id="entries" class="entries" aria-label="Entries"></ul>
-              <p id="empty" class="hint" hidden>Nothing logged on this day yet.</p>
-            </section>
-
-            <section class="card" aria-labelledby="rows-title">
-              <div class="row spread">
-                <h2 id="rows-title">Spreadsheet rows</h2>
-                <div class="row">
-                  <button type="button" class="small" id="copy-rows">Copy rows</button>
-                  <button type="button" class="small primary" id="send-day" hidden>
-                    Send waiting entries
-                  </button>
-                </div>
-              </div>
-              <p id="rows-note" class="hint"></p>
-              <div class="scroll"><table id="rows"></table></div>
-            </section>
+      <main id="day-view" class="day-view">
+        <section class="section entry" id="entry-form" aria-label="Entry">
+          <p id="draft-note" class="box draft" role="status" hidden></p>
+          <label class="start"
+            >Start / Duration
+            <input
+              id="start"
+              class="field mono"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="messages form-help"
+          /></label>
+          <label class="end"
+            >End
+            <input
+              id="end"
+              class="field mono"
+              inputmode="decimal"
+              placeholder="hh:mm"
+              autocomplete="off"
+              aria-describedby="messages"
+          /></label>
+          <label class="category"
+            >Category
+            <select id="category" class="field" aria-describedby="usual-note"></select
+          ></label>
+          <div class="label task">
+            <label for="task" id="task-label">Task</label>
+            <select id="task" class="field" aria-describedby="usual-note"></select>
+            <span id="task-new" class="task-new" hidden>
+              <input
+                id="task-text"
+                class="field"
+                placeholder="New task"
+                autocomplete="off"
+                aria-labelledby="task-label"
+              />
+              <button
+                type="button"
+                id="task-back"
+                aria-label="Back to recent tasks"
+                title="Back to recent tasks"
+              >
+                ↩
+              </button>
+            </span>
           </div>
+          <label class="description"
+            >Description <input id="description" class="field" autocomplete="off"
+          /></label>
+          <button type="button" class="primary add" id="add">Add</button>
+          <p id="usual-note" class="usual-note" hidden></p>
+          <div class="tools">
+            <div class="fill">
+              <button type="button" class="small" id="cancel" hidden>Cancel edit</button>
+              <button
+                type="button"
+                class="small"
+                id="last-end"
+                title="Start where the last entry ended, end now"
+              >
+                Last end → now
+              </button>
+              <button
+                type="button"
+                class="small"
+                id="now"
+                title="Put the current time in the time field you were last in"
+              >
+                Now
+              </button>
+              <button type="button" class="small" id="clear">Clear</button>
+            </div>
+            <div id="steps-day">
+              <div id="steps" class="steps" role="group" aria-label="Undo and Redo">
+                <button type="button" class="small" id="undo">
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 6h6.5a3.5 3.5 0 0 1 0 7H6M3 6l3-3M3 6l3 3" />
+                  </svg>
+                  <span class="step">Undo<span class="what" id="undo-what"></span></span>
+                </button>
+                <button type="button" class="small" id="redo">
+                  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M13 6H6.5a3.5 3.5 0 0 0 0 7H10M13 6l-3-3M13 6l-3 3" />
+                  </svg>
+                  <span class="step">Redo<span class="what" id="redo-what"></span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="preview" class="preview">
+            <div id="preview-rows"></div>
+            <div id="messages"></div>
+          </div>
+          <div id="other-half" class="box" role="status" hidden></div>
+        </section>
 
-          <aside class="stack">
-            <section class="card" aria-labelledby="day-total-title">
-              <h2 id="day-total-title">Day total</h2>
-              <div id="day-totals"></div>
-            </section>
-            <section class="card" aria-labelledby="week-total-title">
-              <h2 id="week-total-title">This week</h2>
-              <div id="week-totals"></div>
-            </section>
-          </aside>
-        </div>
-      </main>
+        <section class="section timeline-section" aria-labelledby="timeline-title">
+          <h2 id="timeline-title">Timeline</h2>
+          <div id="timeline" class="timeline" role="img"></div>
+        </section>
 
-      <main id="week-view" hidden>
-        <div id="week-days" class="week-days"></div>
-        <div class="row spread">
-          <label class="check"><input type="checkbox" id="show-totals" /> Show day totals</label>
-          <div class="row">
-            <button type="button" class="small" id="copy-week">Copy for the Weekly Plan</button>
-            <button type="button" class="small primary" id="send-week" hidden>
+        <!-- On a phone, the hours stand here in short, and the totals below have only the bars. -->
+        <div id="hours-line" class="hours-line"></div>
+
+        <section class="section entries-section" aria-labelledby="entries-title">
+          <div class="bar">
+            <h2 id="entries-title">Entries</h2>
+            <button type="button" class="small primary" id="send-day" hidden>
               Send waiting entries
             </button>
           </div>
+          <ul id="entries" class="entries" aria-labelledby="entries-title"></ul>
+          <p id="empty" class="hint" hidden>Nothing logged on this day yet.</p>
+        </section>
+
+        <div class="totals">
+          <section class="section" aria-labelledby="day-total-title">
+            <h2 id="day-total-title">Day total</h2>
+            <div id="day-totals"></div>
+          </section>
+          <section class="section" aria-labelledby="week-total-title">
+            <h2 id="week-total-title">This week</h2>
+            <div id="week-totals"></div>
+          </section>
         </div>
-        <article id="week-doc" class="paper" aria-label="Week, as in the Weekly Plan"></article>
+
+        <div class="section folds">
+          <div class="rows-fold">
+            <details id="rows-details">
+              <summary>Spreadsheet rows</summary>
+              <div class="scroll" role="region" aria-label="Spreadsheet rows" tabindex="0">
+                <table id="rows"></table>
+              </div>
+            </details>
+            <div class="rows-tools">
+              <span id="rows-note" class="hint"></span>
+              <button type="button" class="small" id="copy-rows">Copy rows</button>
+            </div>
+          </div>
+          <details id="import">
+            <summary>Import lines from the Weekly Plan</summary>
+            <label class="hint" for="import-text"
+              >Paste a day or week from the Plan's Time Log, date lines included.</label
+            >
+            <textarea id="import-text" class="field" rows="5"></textarea>
+            <button type="button" class="small" id="import-read">Read lines</button>
+            <div id="import-box" class="box" hidden></div>
+          </details>
+          <details>
+            <summary>How to fill in the form</summary>
+            <p id="form-help" class="hint">
+              Fill Start and End for a time range, or only Start for a duration (1.25 or 1:15). New
+              task: type 7001 or a word, or paste a card link. A recent task keeps the link it had.
+              Links work the same way in Description. Return adds.
+            </p>
+          </details>
+          <div id="settings-day"></div>
+        </div>
       </main>
 
-      <details id="settings" class="card settings">
-        <summary>Settings</summary>
-        <p id="conn-state" class="hint"></p>
-        <div class="settings-form">
-          <label
-            >Sheet script address
-            <input
-              id="script-url"
-              class="field"
-              placeholder="https://script.google.com/macros/s/…/exec"
-              autocomplete="off"
-              spellcheck="false"
-          /></label>
-          <label
-            >Key for this app
-            <input
-              id="script-key"
-              class="field"
-              type="password"
-              autocomplete="off"
-              spellcheck="false"
-          /></label>
+      <main id="week-view" class="week-view" hidden>
+        <section class="section week-list" aria-label="Days">
+          <div id="week-days"></div>
+          <p id="week-hours" class="hours"></p>
+        </section>
+        <div class="week-page">
+          <div class="bar">
+            <label class="check"><input type="checkbox" id="show-totals" /> Show day totals</label>
+            <div class="row">
+              <button type="button" id="send-week" hidden>Send waiting entries</button>
+              <button type="button" class="primary" id="copy-week">Copy for the Weekly Plan</button>
+            </div>
+          </div>
+          <article id="week-doc" class="paper" aria-label="Week, as in the Weekly Plan"></article>
         </div>
-        <div class="row">
-          <button type="button" class="small primary" id="connect">Save and check</button>
-          <span id="connect-result" class="hint" role="status"></span>
-        </div>
-        <p class="hint">
-          Both come from the Sheet script's setup (apps/backend/README.md in the repository). They
-          are kept in this browser only.
-        </p>
-        <fieldset class="themes">
-          <legend>Theme</legend>
-          <div id="themes" class="row"></div>
-        </fieldset>
-        <p class="hint" id="build"></p>
-      </details>
+      </main>
+
+      <!-- Settings are here, except in the Day view, where they are the last of the folded parts. -->
+      <div id="settings-end" class="section">
+        <details id="settings" class="settings">
+          <summary>Settings</summary>
+          <p id="conn-state" class="hint"></p>
+          <div class="settings-form">
+            <label
+              >Sheet script address
+              <input
+                id="script-url"
+                class="field"
+                placeholder="https://script.google.com/macros/s/…/exec"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+            <label
+              >Key for this app
+              <input
+                id="script-key"
+                class="field"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+            /></label>
+          </div>
+          <div class="row">
+            <button type="button" class="primary" id="connect">Save and check</button>
+            <span id="connect-result" class="hint" role="status"></span>
+          </div>
+          <p class="hint">
+            Both come from the Sheet script's setup (apps/backend/README.md in the repository). They
+            are kept in this browser only.
+          </p>
+          <fieldset class="themes">
+            <legend>Theme</legend>
+            <div id="themes" class="row"></div>
+          </fieldset>
+          <p class="hint" id="build"></p>
+        </details>
+      </div>
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
