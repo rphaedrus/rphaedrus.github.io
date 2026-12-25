@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex" />
     <meta name="referrer" content="no-referrer" />
     <title>Time Log App</title>
-    <script type="module" crossorigin src="/time-log-app/assets/index-Bfvymq20.js"></script>
-    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-Dzd7BZOH.css">
+    <script type="module" crossorigin src="/time-log-app/assets/index-B3_VB9j8.js"></script>
+    <link rel="stylesheet" crossorigin href="/time-log-app/assets/index-DdjkqyBr.css">
   </head>
   <body>
     <div class="wrap">
@@ -66,11 +66,11 @@
                 /></label>
                 <label
                   >Category
-                  <select id="category" class="field"></select
+                  <select id="category" class="field" aria-describedby="usual-note"></select
                 ></label>
                 <div class="label">
                   <label for="task" id="task-label">Task</label>
-                  <select id="task" class="field"></select>
+                  <select id="task" class="field" aria-describedby="usual-note"></select>
                   <span id="task-new" class="task-new" hidden>
                     <input
                       id="task-text"
@@ -93,6 +93,7 @@
                   >Description <input id="description" class="field" autocomplete="off"
                 /></label>
               </div>
+              <p id="usual-note" class="msg note" hidden></p>
               <p id="form-help" class="hint">
                 Fill Start and End for a time range, or only Start for a duration (1.25 or 1:15).
                 New task: type 7001 or a word, or paste a card link. A recent task keeps the link it
